@@ -7,11 +7,11 @@
 | **stage** | phase2 |
 | **run_id** | 20260701-4d103738 |
 | **branch** | phase2/20260701-4d103738-execute |
-| **phase** | awaiting_merge |
-| **status** | awaiting_merge |
+| **phase** | merged |
+| **status** | merged |
 | **task** | Implement harness phase2 execute CLI, verifier council, draft PR flow |
 | **started_at** | 2026-07-01T21:52:20.745482+00:00 |
-| **pending_human_gate** | human_merge |
+| **pending_human_gate** | none |
 
 ## Agent status
 
@@ -35,6 +35,6 @@
 
 ## Notes
 
-Phase 2 run 20260701-4d103738 — phase `awaiting_merge`.
+Phase 2 run 20260701-4d103738 — phase `merged`.
 
 Upstream loop-engineering daily-triage also updates this file on fork main; harness runs take precedence when active.

@@ -36,6 +36,13 @@ flowchart LR
 ./scripts/harness validate   # checks registry + required docs vs loop_spec
 ```
 
+
+## Single-repo model
+
+- **GitHub:** [gitchromium/loop-engineeringHARNESS](https://github.com/gitchromium/loop-engineeringHARNESS) — fork of loop-engineering plus HARNESS runtime (`orchestrator/`, `runs/`, `memory/`, `eval/`).
+- **loop MCP:** `tools/mcp-server/` in this repo (not a second clone under `vendor/` or `/opt/loop-engineering`).
+- **VPS:** `/opt/harness` receives rsync from WSL; Python venv on VPS; optional `npm run build` in `tools/mcp-server/`.
+
 ## Git placement
 
 - **WSL** (`~/dev-projects/HARNESS`): git repo, branches, tags, worktrees

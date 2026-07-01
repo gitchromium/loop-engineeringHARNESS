@@ -4,12 +4,15 @@
 
 Build an AI agent harness: memory + loops + eval. Follow `docs/LOOP.MD` for all loop design.
 
+**Repo:** `gitchromium/loop-engineeringHARNESS` — loop-engineering fork + HARNESS runtime in one tree.
+
 ## Environment
 
 | Layer | Location |
 |---|---|
 | Edit / sync mirror | `~/dev-projects/HARNESS` (WSL) |
 | Runtime + venv | `/opt/harness/` (VPS `100.99.251.124`) |
+| Loop MCP | `tools/mcp-server/` in this repo (not a separate clone) |
 | Orchestration | Hermes on WSL host (`~/.hermes/`) — not containerized |
 
 ## Docker rules (from `~/infra/.cursorrules`)
@@ -45,3 +48,9 @@ Run `./scripts/harness validate` after changing registry, phases, or gates.
 
 - Loop discipline: `docs/LOOP.MD`
 - Harness architecture reference: `docs/sources/LOOP-HARNESS-transcript.txt`
+
+---
+
+## loop-engineering upstream (this repo also contains)
+
+Patterns, starters, `tools/loop-audit`, `tools/loop-init`, daily-triage workflows. See root `LOOP.md` (upstream section) and `CONTRIBUTING.md`. CI runs validate-patterns + audit on push/PR.

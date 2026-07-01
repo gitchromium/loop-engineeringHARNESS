@@ -13,21 +13,25 @@ Cursor reads [`.cursor/mcp.json`](../.cursor/mcp.json). Secrets stay in `~/.herm
 
 ## loop-engineering MCP
 
-**VPS canonical:** `/opt/loop-engineering` (pinned tag in `scripts/bootstrap-vps.sh`, default `v1.5.0`).
+**Single repo:** loop MCP ships in `tools/mcp-server/` (same tree as HARNESS + loop-engineering fork).
 
-**WSL local:** vendor copy at `vendor/loop-engineering/` — build once:
+**Build once** (WSL or VPS after sync):
 
 ```bash
-./scripts/vendor-loop-engineering.sh
+./scripts/build-loop-mcp.sh
 ```
 
-**VPS fallback** (no local node build):
+(`scripts/vendor-loop-engineering.sh` is a thin alias for the same build.)
+
+**VPS runtime:** `/opt/harness/tools/mcp-server/dist/` — no separate `/opt/loop-engineering` clone.
+
+**VPS fallback** (run MCP over SSH from WSL when local node build is skipped):
 
 ```bash
 LOOP_MCP_VPS=1 ./scripts/run-loop-mcp.sh
 ```
 
-Set `LOOP_PROJECT_ROOT` to HARNESS root (`/opt/harness` on VPS, `~/dev-projects/HARNESS` on WSL).
+Set `LOOP_PROJECT_ROOT` to the repo root (`/opt/harness` on VPS, `~/dev-projects/HARNESS` on WSL).
 
 ## Hermes research
 

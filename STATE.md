@@ -36,3 +36,5 @@
 ## Notes
 
 Phase 2 run 20260701-4d103738 — phase `awaiting_merge`.
+
+Upstream loop-engineering daily-triage also updates this file on fork main; harness runs take precedence when active.

@@ -1,5 +1,9 @@
 # HARNESS
 
+## Single repository
+
+This workspace is **one git repo**: [loop-engineeringHARNESS](https://github.com/gitchromium/loop-engineeringHARNESS) (loop-engineering patterns/tools + HARNESS orchestrator). VPS sync target is `/opt/harness` only. Build loop MCP with `./scripts/build-loop-mcp.sh`.
+
 Agent harness, loop engineering, LLM ops, and eval — built as verifiable loops, not turn-by-turn prompts.
 
 ## VPS SSH (required for bootstrap/sync)

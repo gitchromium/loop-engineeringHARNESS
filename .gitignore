@@ -1,23 +1,27 @@
 # HARNESS + loop-engineering (single repo)
+
+# Python / harness
 venv/
-.venv/
-__pycache__/
-*.py[cod]
-*$py.class
-*.pyc
-.env
-.env.local
-.git/
-node_modules/
 .pytest_cache/
-.cursor/
-!.cursor/mcp.json
+*.pyc
+queue/
+logs/
 unverified/research-cache/*
 !unverified/research-cache/.gitkeep
 !unverified/research-cache/README.md
-# runs/ are Phase 1 artifacts — committed on branch-per-run (not synced .git to VPS)
-queue/
-logs/
+.cursor/
+!.cursor/mcp.json
+
+# Node / loop-engineering
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment
+.env
+.env.local
+.venv/
 
 # IDE / editor
 .idea/
@@ -34,7 +38,7 @@ Thumbs.db
 tmp/
 temp/
 
-# Build / dist (loop-audit dist is committed for zero-install runs)
+# Build / dist
 build/
 **/node_modules/
 !tools/loop-audit/dist/
@@ -42,13 +46,9 @@ build/
 !tools/loop-init/dist/
 !tools/mcp-server/dist/
 !tools/goal-audit/dist/
-!tools/loop-sync/dist/
 *.egg-info/
 
-# Vendor clone (loop MCP builds from tools/mcp-server in-repo)
-vendor/loop-engineering/
-
-# Grok / agent specific (runtime in user projects; starters are tracked)
+# Grok / agent runtime (starters tracked)
 .grok/
 !starters/**/.grok/
 !starters/**/.grok/**
@@ -59,7 +59,9 @@ vendor/loop-engineering/
 !starters/**/.codex/
 !starters/**/.codex/**
 *.session
+!tools/loop-sync/dist/
 
-# Consumer project state (starters use examples; HARNESS tracks STATE.md)
-state.json
-*.state
+# HARNESS tracks STATE.md and runs/ — do not ignore
+
+# Legacy vendor clone (use tools/mcp-server instead)
+vendor/loop-engineering/

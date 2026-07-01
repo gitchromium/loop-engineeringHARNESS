@@ -1,29 +1,35 @@
 # HARNESS Run State
 
-<!-- Updated by: harness phase1 run|status|approve|abandon -->
+<!-- Updated by: harness phase1|phase2 run|status|approve|abandon|validate -->
 
 | Field | Value |
 |-------|-------|
+| **stage** | phase2 |
 | **run_id** | 20260701-4d103738 |
-| **branch** | phase1/20260701-4d103738-discover-plan |
-| **phase** | approved |
-| **status** | approved |
-| **task** | Research loop-engineering MCP + global scraping stack; produce a PLAN with visuals for Phase 2 execute (implementer + verifier council + git PR flow). |
-| **started_at** | 2026-07-01T20:30:14.112088+00:00 |
-| **pending_human_gate** | none |
+| **branch** | phase2/20260701-4d103738-execute |
+| **phase** | verify_implement |
+| **status** | awaiting_human |
+| **task** | Implement harness phase2 execute CLI, verifier council, draft PR flow |
+| **started_at** | 2026-07-01T21:34:30.351405+00:00 |
+| **pending_human_gate** | draft_pr_review |
 
 ## Agent status
 
-
+| Agent | Phase | Status |
+|-------|-------|--------|
+| correctness_verifier | verify_implement | active |
+| security_council | verify_implement | on_demand |
+| phase2_scope_judge | verify_implement | active |
+| phase2_router | execute, verify_implement, awaiting_merge | active |
 
 ## Artifacts
 
 | Path | Description |
 |------|-------------|
-| runs/20260701-4d103738/00-intake.md | Intake |
-| runs/20260701-4d103738/01-discover/ | Research |
-| runs/20260701-4d103738/02-plan/PLAN.md | Plan deliverable |
-| runs/20260701-4d103738/03-verify-council/ | Council |
+| runs/20260701-4d103738/02-plan/PLAN.md | Approved plan (Phase 1) |
+| runs/20260701-4d103738/04-execute/ | Execute artifacts |
+| runs/20260701-4d103738/05-verify-council/ | Implement council |
+| eval/scores/20260701-4d103738.json | Eval score |
 | memory/episodic/20260701-4d103738.jsonl | Event trace |
 
 ## Council (last verify)
@@ -32,4 +38,4 @@
 
 ## Notes
 
-Phase 1 run 20260701-4d103738 — phase `approved`.
+Phase 2 run 20260701-4d103738 — phase `verify_implement`.

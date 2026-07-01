@@ -1,0 +1,38 @@
+name: Phase 2 Guard
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: ["phase2/*"]
+
+jobs:
+  phase2-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: pip install pydantic pyyaml pytest
+
+      - name: Phase 2 verifier council (pytest)
+        run: PYTHONPATH=. pytest tests/ -q
+
+      - name: Docker compose config (local-dev profile)
+        run: docker compose --profile local-dev config
+
+      - name: Require council brief on phase2 PRs
+        if: github.event_name == 'pull_request'
+        run: |
+          BR="${{ github.head_ref }}"
+          if echo "$BR" | grep -q '^phase2/'; then
+            SCORE=$(find eval/scores -name '*.json' 2>/dev/null | head -1)
+            if [ -z "$SCORE" ]; then
+              echo "Phase 2 PR should include eval score from harness phase2 verify"
+              exit 1
+            fi
+          fi

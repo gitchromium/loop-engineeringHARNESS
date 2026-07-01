@@ -35,6 +35,24 @@ See `~/infra/vps-sync-agent/docs/ROOT-CAUSE.md`.
 
 See [docs/MCP-WIRING.md](docs/MCP-WIRING.md) for MCP servers (global_scraper, loop-engineering, harness).
 
+## Phase 2 CLI
+
+Requires Phase 1 `plan-approved` tag on the plan run id.
+
+```bash
+./scripts/harness phase2 execute --plan-run-id 20260701-4d103738 --task "Your execute task"
+./scripts/harness phase2 verify --run-id 20260701-4d103738
+./scripts/harness phase2 propose-pr --run-id 20260701-4d103738
+./scripts/phase2-new-run.sh 20260701-4d103738 "Your execute task"
+
+# Success checks
+./scripts/harness validate
+pytest tests/ -q
+docker compose --profile local-dev config
+```
+
+Git lives on **WSL only**; VPS receives synced files (`.git/` excluded). Phase 2 worktrees are created on WSL.
+
 ## Architecture pillars
 
 | Pillar | Directory | Role |

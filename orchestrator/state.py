@@ -34,10 +34,11 @@ def write_state(project_root: Path, fields: dict[str, str], agent_rows: list[tup
 
     content = f"""# HARNESS Run State
 
-<!-- Updated by: harness phase1 run|status|approve|abandon -->
+<!-- Updated by: harness phase1|phase2 run|status|approve|abandon|validate -->
 
 | Field | Value |
 |-------|-------|
+| **stage** | {fields.get("stage", "—")} |
 | **run_id** | {fields.get("run_id", "—")} |
 | **branch** | {fields.get("branch", "—")} |
 | **phase** | {fields.get("phase", "idle")} |
@@ -69,6 +70,11 @@ def append_run_log(project_root: Path, run_id: str, event: str, detail: str = ""
     path = project_root / "loop-run-log.md"
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     line = f"| {ts} | {run_id} | {event} | {detail} |"
+    if not path.exists():
+        path.write_text(
+            "# Loop Run Log\n\nAppend-only history.\n\n| ts | run_id | event | detail |\n",
+            encoding="utf-8",
+        )
     text = path.read_text(encoding="utf-8")
-    if "| ts | run_id | event | detail |" in text and line not in text:
+    if line not in text:
         path.write_text(text.rstrip() + "\n" + line + "\n", encoding="utf-8")

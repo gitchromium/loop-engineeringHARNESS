@@ -1,74 +1,120 @@
-# Phase 1 agent registry
+# HARNESS agent registry — must align with orchestrator/loop_spec.py
 
 pattern: harness-problem-solver
 
 agents:
   router_orchestrator:
-    phases: [intake, discover, plan, verify]
+    stage: phase1
+    phases: [intake, discover, plan, verify_plan]
     default: active
-    description: Phase FSM, budget, STATE.md, episodic logging
+    description: Phase 1 FSM, budget, STATE.md, episodic logging
 
   skill_workflow_router:
+    stage: phase1
     phases: [discover, plan]
     default: active
     description: Decides loop_get_skill vs loop_recommend_pattern via MCP
 
   research_agent:
+    stage: phase1
     phases: [discover]
     default: on_demand
     description: Search and fetch via global_scraper / Hermes
 
   source_classifier:
+    stage: phase1
     phases: [discover]
     default: active
     description: Trust tags verified | unverified | blocked
 
   hard_page_agent:
+    stage: phase1
     phases: [discover]
     default: idle
     description: playwright_vps / Firecrawl for anti-bot pages
 
   planner_agent:
+    stage: phase1
     phases: [plan]
     default: active
     description: Verifiable goal, acceptance criteria, Phase 2 roster
 
   question_pass_agent:
+    stage: phase1
     phases: [plan]
     default: active
     description: Pass 1 clarifying Q&A; Pass 2 ending scenario confirm
 
   visual_planner_agent:
+    stage: phase1
     phases: [plan]
     default: on_demand
     description: Mermaid diagrams in PLAN-visuals/
 
   resource_planner_agent:
+    stage: phase1
     phases: [plan]
     default: on_demand
     description: Skills, MCP servers, council for Phase 2
 
   source_verifier:
-    phases: [verify]
+    stage: phase1
+    phases: [verify_plan]
     default: idle
     description: URL/trust tag checks on cited sources
 
   completeness_judge:
-    phases: [verify]
+    stage: phase1
+    phases: [verify_plan]
     default: idle
     description: PLAN.md sections and visuals present
 
   intent_alignment_judge:
-    phases: [verify]
+    stage: phase1
+    phases: [verify_plan]
     default: idle
     description: User Q&A reflected in goal
 
   scope_judge:
-    phases: [verify]
+    stage: phase1
+    phases: [verify_plan]
     default: idle
     description: No scope creep vs intake
 
   cost_monitor:
-    phases: [verify]
+    stage: phase1
+    phases: [verify_plan]
     default: on_demand
     description: Fetches and invocations under loop-budget.md
+
+  # Phase 2 — execute / verify_implement (maker-checker)
+
+  implementer:
+    stage: phase2
+    phases: [execute]
+    default: active
+    description: Maker — code changes in worktree, draft PR only
+
+  correctness_verifier:
+    stage: phase2
+    phases: [verify_implement]
+    default: active
+    description: pytest + docker compose config
+
+  security_council:
+    stage: phase2
+    phases: [verify_implement]
+    default: on_demand
+    description: Secret scan and auth-path review
+
+  phase2_scope_judge:
+    stage: phase2
+    phases: [verify_implement]
+    default: active
+    description: Execute scope matches approved PLAN
+
+  phase2_router:
+    stage: phase2
+    phases: [execute, verify_implement, awaiting_merge]
+    default: active
+    description: Phase 2 FSM, worktree, PR proposal

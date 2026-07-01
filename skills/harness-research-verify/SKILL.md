@@ -5,7 +5,7 @@ description: Council rubric for Phase 1 verify-plan — filter noise before huma
 
 # Harness Research Verify Skill
 
-Council agents are **not** the planner. Spawn on verify phase only.
+Council agents are **not** the planner. Spawn on `verify_plan` phase only.
 
 ## Checks
 

@@ -8,43 +8,17 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-import yaml
-
+from orchestrator.loop_spec import STAGES, agent_status_rows, artifact_table, load_registry, plan_approved_tag
 from orchestrator.council import run_council
 from orchestrator.episodic import append_event
 from orchestrator.state import append_run_log, write_state
 from orchestrator.trust import quarantine_raw, write_summary
 
-PHASES = ("intake", "discover", "plan", "verify", "approved", "abandoned")
+PHASES = STAGES["phase1"].phases
 
 
 def project_root() -> Path:
     return Path(__file__).resolve().parent.parent
-
-
-def load_registry(root: Path) -> dict:
-    path = root / "orchestrator" / "agents" / "registry.yaml"
-    with path.open(encoding="utf-8") as f:
-        return yaml.safe_load(f)
-
-
-def agent_status_rows(registry: dict, phase: str) -> list[tuple[str, str, str]]:
-    rows = []
-    for name, cfg in registry.get("agents", {}).items():
-        phases = cfg.get("phases", [])
-        if "all" in phases or phase in phases or phase == "intake":
-            active_phases = ", ".join(phases)
-            default = cfg.get("default", "idle")
-            if phase in phases or (phase == "intake" and "intake" in phases):
-                status = "active"
-            elif default == "active":
-                status = "active"
-            elif default == "on_demand" and phase in phases:
-                status = "on_demand"
-            else:
-                status = "idle"
-            rows.append((name, active_phases, status))
-    return rows
 
 
 def new_run_id() -> str:
@@ -275,21 +249,11 @@ def update_state_for_run(
     pending_gate: str = "none",
 ) -> None:
     registry = load_registry(root)
-    rows = agent_status_rows(registry, phase)
-    artifacts = "\n".join(
-        [
-            "| Path | Description |",
-            "|------|-------------|",
-            f"| runs/{run_id}/00-intake.md | Intake |",
-            f"| runs/{run_id}/01-discover/ | Research |",
-            f"| runs/{run_id}/02-plan/PLAN.md | Plan deliverable |",
-            f"| runs/{run_id}/03-verify-council/ | Council |",
-            f"| memory/episodic/{run_id}.jsonl | Event trace |",
-        ]
-    )
+    rows = agent_status_rows(registry, "phase1", phase)
     write_state(
         root,
         {
+            "stage": "phase1",
             "run_id": run_id,
             "branch": branch,
             "phase": phase,
@@ -297,7 +261,7 @@ def update_state_for_run(
             "task": task.replace("|", "\\|"),
             "started_at": datetime.now(timezone.utc).isoformat(),
             "pending_human_gate": pending_gate,
-            "artifacts_table": artifacts,
+            "artifacts_table": artifact_table("phase1", run_id),
             "agent_table": "",
             "notes": f"Phase 1 run {run_id} — phase `{phase}`.",
         },
@@ -324,17 +288,17 @@ class Phase1Router:
         seed_plan_artifacts(self.root, run_id, task)
         append_run_log(self.root, run_id, "phase", "plan")
 
-        update_state_for_run(self.root, run_id, branch, "verify", "active", task, "council_review")
+        update_state_for_run(self.root, run_id, branch, "verify_plan", "active", task, "council_review")
         findings, brief = run_council(self.root, run_id)
         verify_dir = self.root / "runs" / run_id / "03-verify-council"
         verify_dir.mkdir(parents=True, exist_ok=True)
         (verify_dir / "council-brief.md").write_text(brief, encoding="utf-8")
-        append_event(self.root, run_id, {"phase": "verify", "event": "council_run", "findings_count": len(findings)})
-        append_run_log(self.root, run_id, "phase", "verify")
+        append_event(self.root, run_id, {"phase": "verify_plan", "event": "council_run", "findings_count": len(findings)})
+        append_run_log(self.root, run_id, "phase", "verify_plan")
 
         fails = sum(1 for f in findings if f["result"] == "fail")
         pending = "plan_approval" if fails == 0 else "council_revise"
-        update_state_for_run(self.root, run_id, branch, "verify", "awaiting_human", task, pending)
+        update_state_for_run(self.root, run_id, branch, "verify_plan", "awaiting_human", task, pending)
         return run_id
 
     def status(self) -> dict:
@@ -348,12 +312,12 @@ class Phase1Router:
         verify_dir.mkdir(parents=True, exist_ok=True)
         path = verify_dir / "council-brief.md"
         path.write_text(brief, encoding="utf-8")
-        append_event(self.root, run_id, {"phase": "verify", "event": "council_run", "findings_count": len(findings)})
+        append_event(self.root, run_id, {"phase": "verify_plan", "event": "council_run", "findings_count": len(findings)})
         return str(path)
 
     def approve(self, run_id: str) -> None:
         append_run_log(self.root, run_id, "approve", "human gate")
-        append_event(self.root, run_id, {"phase": "verify", "event": "human_approve"})
+        append_event(self.root, run_id, {"phase": "verify_plan", "event": "human_approve"})
         state = self.status()
         update_state_for_run(
             self.root,

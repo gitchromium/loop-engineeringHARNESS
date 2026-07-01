@@ -29,6 +29,18 @@ Build an AI agent harness: memory + loops + eval. Follow `docs/LOOP.MD` for all 
 4. One agent per git worktree for parallel work
 5. Lessons go into this file or `memory/procedural/` — not chat-only
 
+## Source of truth (read before changing phases)
+
+| Priority | Path |
+|----------|------|
+| 1 | `docs/LOOP.MD` |
+| 2 | `patterns/harness-problem-solver.md` |
+| 3 | `LOOP.md`, `loop-budget.md` |
+| 4 | `orchestrator/loop_spec.py` (code mirror) |
+| 5 | `docs/SOURCE-OF-TRUTH.md` (full hierarchy) |
+
+Run `./scripts/harness validate` after changing registry, phases, or gates.
+
 ## Project-specific content
 
 - Loop discipline: `docs/LOOP.MD`

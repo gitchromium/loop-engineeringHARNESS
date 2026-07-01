@@ -7,3 +7,9 @@
 {"ts": "2026-07-01T17:44:39.822425+00:00", "phase": "verify", "event": "council_run", "findings_count": 6}
 {"ts": "2026-07-01T17:44:51.255758+00:00", "phase": "verify", "event": "human_approve"}
 {"ts": "2026-07-01T20:30:14.106335+00:00", "phase": "verify", "event": "human_approve"}
+{"ts": "2026-07-01T21:25:05.589834+00:00", "phase": "execute", "event": "execute_start", "task": "Implement harness phase2 execute CLI, verifier council, draft PR flow", "branch": "phase2/20260701-4d103738-execute", "worktree": "/home/htcatools/dev-projects/harness-exec-20260701-4d103738"}
+{"ts": "2026-07-01T21:25:08.625122+00:00", "phase": "verify", "event": "phase2_council", "findings_count": 4}
+{"ts": "2026-07-01T21:25:08.625927+00:00", "phase": "verify", "event": "eval_score", "path": "/home/htcatools/dev-projects/HARNESS/eval/scores/20260701-4d103738.json"}
+{"ts": "2026-07-01T21:25:09.846997+00:00", "phase": "execute", "event": "draft_pr", "ok": false, "url": ""}
+{"ts": "2026-07-01T21:34:30.284829+00:00", "phase": "verify_implement", "event": "phase2_council", "findings_count": 4}
+{"ts": "2026-07-01T21:34:30.285439+00:00", "phase": "verify_implement", "event": "eval_score", "path": "/home/htcatools/dev-projects/HARNESS/eval/scores/20260701-4d103738.json"}

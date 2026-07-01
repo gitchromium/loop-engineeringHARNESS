@@ -1,6 +1,6 @@
 # Draft PR Proposal — 20260701-4d103738
 
-**Title:** Phase 2: execute CLI + verifier council
+**Title:** Phase 2: HARNESS execute + verifier council
 
 **Base:** main
 

@@ -7,19 +7,16 @@
 | **stage** | phase2 |
 | **run_id** | 20260701-4d103738 |
 | **branch** | phase2/20260701-4d103738-execute |
-| **phase** | verify_implement |
-| **status** | awaiting_human |
+| **phase** | awaiting_merge |
+| **status** | awaiting_merge |
 | **task** | Implement harness phase2 execute CLI, verifier council, draft PR flow |
-| **started_at** | 2026-07-01T21:34:30.351405+00:00 |
-| **pending_human_gate** | draft_pr_review |
+| **started_at** | 2026-07-01T21:52:20.745482+00:00 |
+| **pending_human_gate** | human_merge |
 
 ## Agent status
 
 | Agent | Phase | Status |
 |-------|-------|--------|
-| correctness_verifier | verify_implement | active |
-| security_council | verify_implement | on_demand |
-| phase2_scope_judge | verify_implement | active |
 | phase2_router | execute, verify_implement, awaiting_merge | active |
 
 ## Artifacts
@@ -38,4 +35,4 @@
 
 ## Notes
 
-Phase 2 run 20260701-4d103738 — phase `verify_implement`.
+Phase 2 run 20260701-4d103738 — phase `awaiting_merge`.

@@ -2,7 +2,7 @@
 
 | Step | Status |
 |------|--------|
-| worktree | worktree at /home/htcatools/dev-projects/harness-exec-20260701-4d103738 |
-| implementer | pending |
-| verify | pending |
-| draft PR | pending |
+| worktree | ready |
+| implementer | complete |
+| verify_implement | pass |
+| draft PR | /home/htcatools/dev-projects/HARNESS/runs/20260701-4d103738/05-verify-council/pr-proposal.md |

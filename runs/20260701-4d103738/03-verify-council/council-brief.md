@@ -14,5 +14,5 @@ Council recommends: **approve**. 6 pass, 0 fail.
 | cost_monitor | pass | fetches=4/25, hermes=1/10 | /home/htcatools/dev-projects/HARNESS/memory/episodic/20260701-4d103738.jsonl |
 
 ## Human action required
-- [ ] Approve plan → `harness phase1 approve`
+- [x] Approve plan → `harness phase1 approve` (completed 2026-07-01)
 - [ ] Revise → update PLAN and re-run `harness phase1 verify`

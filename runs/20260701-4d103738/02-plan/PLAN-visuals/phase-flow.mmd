@@ -1,0 +1,7 @@
+flowchart LR
+  discover[Discover] --> plan[Plan]
+  plan --> verifyPlan[VerifyPlan]
+  verifyPlan --> approve[HumanApprove]
+  approve --> execute[Execute_Phase2]
+  execute --> verifyImpl[VerifyImplement]
+  verifyImpl --> improve[Improve]

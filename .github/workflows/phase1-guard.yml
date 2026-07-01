@@ -1,0 +1,40 @@
+name: Phase 1 Guard
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  phase1-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Require LOOP and budget files
+        run: |
+          test -f LOOP.md
+          test -f loop-budget.md
+          test -f docs/LOOP.MD
+
+      - name: Block merge if Phase 1 branch lacks PLAN without approval marker
+        if: github.event_name == 'pull_request'
+        run: |
+          BR="${{ github.head_ref }}"
+          if echo "$BR" | grep -q '^phase1/'; then
+            PLAN=$(find runs -path '*/02-plan/PLAN.md' 2>/dev/null | head -1)
+            if [ -z "$PLAN" ]; then
+              echo "Phase 1 branch requires runs/*/02-plan/PLAN.md"
+              exit 1
+            fi
+            if ! grep -qi 'Open questions' "$PLAN"; then
+              echo "PLAN.md missing Open questions section"
+              exit 1
+            fi
+          fi
+
+      - name: Python orchestrator import check
+        run: |
+          pip install pydantic pyyaml
+          PYTHONPATH=. python3 -c "from orchestrator.router import Phase1Router; print('ok')"

@@ -1,0 +1,57 @@
+# HARNESS — compose profiles per ~/infra/UNVERIFIED-ISOLATION.md
+#   local-dev:   docker compose --profile local-dev config
+#   vps-prod:    docker compose --profile vps-prod up -d
+#   unverified:  docker compose --profile unverified run --rm unverified-sandbox
+#   quarantine:  UNVERIFIED_IMAGE=alpine:3.20.3 docker compose --profile quarantine run --rm quarantine-probe
+
+services:
+  harness-app:
+    image: python:3.13-slim-bookworm
+    profiles:
+      - local-dev
+      - vps-prod
+    working_dir: /app
+    volumes:
+      - .:/app:ro
+    networks:
+      - internal_processing
+    command: ["python3", "-c", "print('harness stub ok')"]
+    restart: unless-stopped
+
+  unverified-sandbox:
+    image: python:3.12-slim-bookworm
+    container_name: harness-unverified-sandbox
+    working_dir: /sandbox
+    read_only: true
+    tmpfs:
+      - /tmp:size=256M,mode=1777
+    volumes:
+      - ./unverified:/sandbox/unverified:ro
+    networks:
+      - unverified_isolated
+    profiles:
+      - unverified
+    command: ["sleep", "infinity"]
+
+  quarantine-probe:
+    image: ${UNVERIFIED_IMAGE:-alpine:3.20.3}
+    pull_policy: if_not_present
+    container_name: harness-quarantine-probe
+    networks:
+      - quarantine
+    profiles:
+      - quarantine
+    command: ["sleep", "30"]
+
+networks:
+  internal_processing:
+    name: harness_internal_processing
+    driver: bridge
+  unverified_isolated:
+    name: harness_unverified_isolated
+    driver: bridge
+    internal: true
+  quarantine:
+    name: harness_quarantine
+    driver: bridge
+    internal: true

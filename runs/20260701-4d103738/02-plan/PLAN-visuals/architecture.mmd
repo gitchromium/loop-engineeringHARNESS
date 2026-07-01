@@ -1,0 +1,6 @@
+flowchart TB
+  cursor[Cursor_ControlPlane] --> cli[harness_CLI_VPS]
+  cli --> loopMCP[loop_engineering_MCP]
+  cli --> hermes[Hermes_Research]
+  hermes --> scraper[global_scraper]
+  cli --> state[STATE_and_runs]

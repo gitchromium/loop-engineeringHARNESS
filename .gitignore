@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.git/
+node_modules/
+.pytest_cache/
+.cursor/
+!.cursor/mcp.json
+unverified/research-cache/*
+!unverified/research-cache/.gitkeep
+!unverified/research-cache/README.md
+# runs/ are Phase 1 artifacts — committed on branch-per-run (not synced .git to VPS)
+queue/
+logs/
